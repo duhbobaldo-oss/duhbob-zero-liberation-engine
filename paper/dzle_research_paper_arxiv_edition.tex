@@ -1,0 +1,296 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Origin-Centered Piecewise-Linear Dynamics with Exogenous Hazard and Intervention Poles: Empirical and Theoretical Evaluation of the Duhbob Zero Liberation Engine (DZLE)}}
+
+\author{
+    Duhbub Durayhim Aldawsari\\
+    \textit{Independent Researcher, Riyadh, Saudi Arabia}\\
+    \texttt{duhbob@outlook.sa} \quad\textbar\quad \texttt{duhbobaldo@gmail.com}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Many physical, economic, and operational systems behave asymmetrically across a meaningful reference state---a ``shared origin'' separating contraction from expansion, or calm from shock---yet standard linear vector autoregressions (VAR) enforce a single slope across all regimes. Conversely, dense quadratic or neural surrogates often overfit short, noisy crisis records and can diverge numerically under extreme shocks. In this paper, we formulate and empirically evaluate the \emph{Duhbob Zero Liberation Engine} (DZLE), a compact, standard-library dynamical modeling architecture that tracks $1 \le n \le 4$ coupled state paths around a domain-defined origin together with two mandatory exogenous poles: continuous hazard intensity $d_t \in [0,1]$ and intervention intensity $u_t \in [0,1]$. Parameters are estimated jointly by Ridge-regularized ordinary least squares with the intercept left unpenalized, and domain isolation is enforced through an explicit \texttt{SystemAdapter}.
+
+We test DZLE across three complementary regimes without future data leakage: (i) monthly global and Gulf economic-crisis series spanning 1997--2026 (58 out-of-sample test months, 29 coded events) under nested rolling \texttt{auto-ridge} selection; (ii) three isolated nonlinear differential systems---1D viscous Burgers' shockwaves ($n=4$), Lorenz-63 chaos ($n=3$), and the stiff forced Van der Pol oscillator ($n=2$); and (iii) a downstream discrete crisis-allocation layer connecting forecasts to binary decisions. On real crisis data, nested \texttt{auto-ridge} DZLE achieves statistically significant directional accuracy at the 95\% level under month-block bootstrapping (59.74\% global overall, 62.69\% Gulf shock window, 67.74\% Gulf Iran-crisis window), yields consistent point MAE reductions over level persistence across all Gulf windows, and captures the April 2026 Strait of Hormuz transit rebound ($-64.95$ predicted vs.\ $-66.24$ actual). On simulated nonlinear physics, DZLE cuts one-step MAE by 52.5\% on Burgers ($-67.0\%$ in shocks) and 51.1\% on Lorenz, where the zero-origin hinge reduces $z$-axis error by 78.1\% over linear VAR(1). Origin-ablation tests confirm that shifting the origin away from the physical zero degrades accuracy by $+19.4\%$. We also evaluate an optional quadratic-and-threshold extension (\texttt{-{}-nonlinear}), showing that while it cuts one-step Lorenz error by an additional 89.8\%, it degrades sharply on short Gulf crisis data ($3.897$ vs.\ $0.875$ MAE), clarifying the exact bias--variance boundary between the two modes. Finally, we prove an exact 7.69\% integrality gap ($6.5$ vs.\ $7.0$) on a benchmark resource-allocation problem by completing the square and establish via a polynomial-time Subset Sum reduction that the general binary allocation layer is $\mathrm{NP}$-hard.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Piecewise-linear dynamical systems, Ridge regularization, asymmetric state-space modeling, crisis forecasting, shockwave surrogates, binary resource allocation, integrality gap.
+
+\section{Introduction}
+A central difficulty in modeling real-world crises is that the data are short, noisy, and subject to abrupt structural jumps, whereas the underlying dynamics are manifestly asymmetric. A maritime transit collapse, a sudden commodity spike, or a nonlinear wave front does not evolve with the same local sensitivity above and below equilibrium. Treating the reference state---the ``zero'' of a sequence---not as empty absence, but as an active branching origin from which positive and negative trajectories diverge with distinct slopes, motivates a parsimonious class of piecewise-linear models.
+
+In parallel, operational crisis response rarely stops at forecasting. Decision makers face two opposite exogenous forces: an external \emph{hazard} driving the system away from its baseline, and a deliberate \emph{intervention} attempting to stabilize it. Moreover, real interventions are frequently indivisible (opening or closing a corridor, dispatching or withholding a reserve package), creating a sharp operational boundary between continuous forecasting relaxations (solvable in polynomial time, $\mathrm{P}$) and discrete binary allocation ($\mathrm{NP}$-hard).
+
+This paper presents the complete mathematical specification, empirical validation, and structural boundaries of the \emph{Duhbob Zero Liberation Engine} (DZLE). Rather than claiming a new family of partial differential equation solvers or making unsupported claims about $\mathrm{P}$ versus $\mathrm{NP}$, our goal is a transparent engineering and empirical assessment:
+\begin{enumerate}
+    \item \textbf{Core architecture:} A compact $1$--$4$ path origin-aware dynamical model with mandatory hazard and intervention poles, strict domain isolation via \texttt{SystemAdapter}, and intercept-preserving Ridge regularization, implemented entirely in the Python standard library.
+    \item \textbf{Real-world crisis validation (1997--2026):} Strict chronological backtesting on global and Gulf crisis indicators under nested rolling hyperparameter selection (\texttt{auto-ridge}), accompanied by month-block bootstrap confidence intervals and explicit failure diagnostics.
+    \item \textbf{Nonlinear physics stress tests:} Isolated evaluation on 1D viscous Burgers' shockwaves, Lorenz-63 chaos, and the forced Van der Pol oscillator, including an origin-ablation experiment and a boundary comparison against an optional quadratic extension (\texttt{-{}-nonlinear}).
+    \item \textbf{Certified binary decision layer:} An algebraic and solver-verified proof of the continuous-to-binary integrality gap and an $\mathrm{NP}$-hardness reduction from Subset Sum for the general binary allocation formulation.
+\end{enumerate}
+
+\section{Relation to Existing Literature}
+Mathematically, DZLE is an architectural synthesis connecting four established lines of research rather than an isolated ad-hoc heuristic:
+\begin{itemize}
+    \item \textbf{Piecewise-Linear Recurrent Neural Networks (PLRNN):} Koppe et al.~\cite{koppe2019identifying} reconstruct nonlinear dynamics using the recursion $z_{t+1} = A z_t + W \max(0, z_t) + C s_t + h + \varepsilon_t$. DZLE shares this exact continuous hinge geometry at the origin while specializing the exogenous inputs into opposing hazard and intervention poles and estimating weights via closed-form regularized least squares rather than gradient backpropagation.
+    \item \textbf{Asymmetric and Threshold VAR:} Econometric studies of oil shocks and credit regimes~\cite{mork1989oil,tsay1998testing,balke2000credit,kilian2011oil} separate positive from negative innovations using $\max(0, x_t)$ censoring to capture asymmetric propagation.
+    \item \textbf{Piecewise-Affine Control Systems (PWA/MPC):} Separation of system state, exogenous disturbance $E d_t$, and stabilizing control $B u_t$ mirrors standard hybrid control formulations~\cite{bemporad1999control}.
+    \item \textbf{Shrinkage VAR / Bayesian VAR:} Litterman and colleagues~\cite{doan1984forecasting,litterman1986forecasting} demonstrated that unregularized multivariate autoregressions suffer severe out-of-sample variance inflation on short macroeconomic samples---the exact pathology observed in our unregularized Gulf crisis tests and resolved by Ridge shrinkage. In real-time oil forecasting, regularized four-variable models have been shown to achieve directional accuracy near 65\% at short horizons~\cite{baumeister2012real}.
+\end{itemize}
+
+\section{Mathematical Formulation of DZLE}
+
+\subsection{State Normalization and the Active Origin}
+Consider a single isolated domain (e.g., global energy/food markets, regional maritime transit, or a physical dynamical system) observed at discrete steps $t = 0, 1, \dots, T$. Let $X_t \in \mathbb{R}^n$ denote $n$ coupled state variables, bounded to $1 \le n \le 4$ to preserve interpretability and limit parameter explosion. To prevent cross-domain contamination, a dedicated \texttt{SystemAdapter} enforces schema isolation so that unrelated systems are never pooled into a single state vector.
+
+Each path $j \in \{1, \dots, n\}$ is anchored to a meaningful origin $b_j$ (estimated exclusively from pre-test history or set to a known physical transition point) and scaled by a pre-test dispersion $s_j > 0$:
+\begin{equation}
+    Z_{t,j} = \frac{X_{t,j} - b_j}{s_j}, \qquad j = 1, \dots, n.
+\end{equation}
+In this normalized space, $Z_{t,j} = 0$ is the active origin: $Z_{t,j} < 0$ and $Z_{t,j} > 0$ represent opposite sides of the regime boundary.
+
+\subsection{The Four-Path Core and Two Mandatory Poles}
+Alongside the $n$ state paths, DZLE incorporates two mandatory exogenous poles bounded in $[0, 1]$:
+\begin{itemize}
+    \item \textbf{Hazard intensity ($d_t \in [0, 1]$):} graded severity of an external shock or destabilizing forcing.
+    \item \textbf{Intervention intensity ($u_t \in [0, 1]$):} graded strength of a stabilizing policy, control, or mitigation action.
+\end{itemize}
+The default six-path DZLE transition (\texttt{six\_paths}) is defined as
+\begin{equation}
+    \widehat{Z}_{t+1} = c + A Z_t + H \max(0, Z_t) + E d_t + B u_t,
+    \label{eq:dzle_core}
+\end{equation}
+where $\max(0, Z_t)$ is applied elementwise, $c \in \mathbb{R}^n$ is the intercept, $A, H \in \mathbb{R}^{n \times n}$ govern linear and above-origin cross-path dynamics, and $E, B \in \mathbb{R}^{n}$ measure the marginal effects of hazard and intervention. Setting $E = B = 0$ yields the autonomous zero-origin core (\texttt{origin\_aware}); additionally setting $H = 0$ recovers a standard linear $\mathrm{VAR}(1)$ (\texttt{linear}).
+
+Notice that on any single coordinate $j$, the combination $a_{ij} Z_{t,j} + h_{ij} \max(0, Z_{t,j})$ produces slope $a_{ij}$ for $Z_{t,j} \le 0$ and slope $a_{ij} + h_{ij}$ for $Z_{t,j} > 0$. In particular, when $h_{ij} \approx -2 a_{ij}$, the hinge constructs an even, V-shaped absolute-value response proportional to $|Z_{t,j}|$, allowing the model to represent symmetric quadratic terms that vanish under linear correlation.
+
+\subsection{Joint Ridge Estimation and Nested Auto-Ridge}
+For $n$ state paths, Equation~\eqref{eq:dzle_core} contains $p = 1 + 2n + 2$ parameters per output equation ($p = 11$ per path, or $44$ parameters total when $n=4$). Let $\Phi \in \mathbb{R}^{M \times p}$ be the design matrix of feature rows $[1, Z_t^\top, \max(0, Z_t)^\top, d_t, u_t]$ over $M$ training transitions and $Y \in \mathbb{R}^{M \times n}$ the matrix of next-step states $Z_{t+1}^\top$. DZLE solves the joint Ridge normal equations in closed form:
+\begin{equation}
+    \left(\Phi^\top \Phi + \lambda \Lambda_0\right) W = \Phi^\top Y,
+    \qquad \Lambda_0 = \mathrm{diag}(0, 1, \dots, 1),
+    \label{eq:ridge}
+\end{equation}
+where $\lambda \ge 0$ shrinks all dynamic slopes while leaving the intercept $c$ unpenalized. To avoid post-hoc hyperparameter peeking in chronological evaluations, our \texttt{auto-ridge} procedure selects $\lambda_t$ at each test step $t$ strictly inside the training prefix $Z_{0:t-1}$ by minimizing rolling one-step MAE over the final 12 training months across the candidate grid $\mathcal{G} = \{0.1, 1, 5, 15, 50, 100, 250, 500\}$, then refits on the full training prefix before predicting step $t$.
+
+\subsection{Optional Nonlinear Extension (\texttt{-{}-nonlinear})}
+Piecewise-linear additive hinges cannot directly represent sign-changing bilinear products such as $-x z$ or cubic damping terms such as $-x^2 v$. To test this structural boundary, DZLE includes an optional \texttt{-{}-nonlinear} mode that augments the feature vector with squares $Z_{t,i}^2$, pairwise cross-products $Z_{t,i} Z_{t,j}$ ($i < j$), and two shifted boundary hinges at $\pm 1$ ($\max(0, Z_{t,i} - 1)$ and $\max(0, -Z_{t,i} - 1)$). For $n=4$, this raises the parameter count from $11$ to $29$ per path ($116$ total). As we show below, this extension yields dramatic gains on dense physical simulations but is intentionally kept non-default because quadratic terms amplify extreme outliers in short empirical crisis records.
+
+\section{Empirical Validation on Global and Gulf Crises (1997--2026)}
+
+\subsection{Dataset and Zero-Leakage Protocol}
+We evaluate DZLE on monthly indicator records spanning 1997--2026 (803 monthly rows across global and Gulf scopes, with 29 crisis events independently coded on continuous $[0,1]$ scales for hazard $d_t$ and intervention $u_t$). Monthly log-changes are normalized using pre-test statistics only, and out-of-sample evaluation runs chronologically across 58 test months (January 2022--October 2026), with initial training lengths of 291 months for the global scope (\texttt{world}) and 35 months for the regional maritime/energy scope (\texttt{gulf}). To strictly prevent look-ahead leakage, forecasts for month $t$ receive only controls from the preceding month, $(d_{t-1}, u_{t-1})$.
+
+Performance is measured across three windows: \texttt{overall} (58 months), \texttt{shock} (17 months where $\max(d_{t-1}, u_{t-1}) \ge 0.5$), and \texttt{iran} (8 months from March 2026 onward, capturing the severe Strait of Hormuz transit disruption). Alongside scaled Mean Absolute Error (MAE), we evaluate directional accuracy (\texttt{dir\_acc}), excluding zero actuals and zero predictions so that level persistence (which always predicts zero change) receives no spurious directional credit. Uncertainty is quantified via \emph{month-block bootstrapping} (resampling entire months so cross-path correlations within a month are preserved).
+
+\subsection{Why Unregularized Estimation Failed and How Ridge Resolved It}
+In initial unregularized experiments ($\lambda = 10^{-6}$), replacing binary event flags with graded $[0,1]$ intensities yielded only marginal gains (world overall MAE: $0.9782 \to 0.9682$; Gulf overall: $1.2401 \to 1.2341$), and \texttt{six\_paths} lost heavily to level persistence in the Gulf shock window ($2.4844$ vs.\ $1.4551$). Crucially, \texttt{origin\_aware}---which sees neither $d_t$ nor $u_t$---also degraded badly in the Gulf ($2.3137$ vs.\ $1.4551$), proving that the root cause was variance inflation from fitting $9$--$11$ parameters per path on 35 initial training months rather than a failure of the linear-hinge structure.
+
+Sweeping $\lambda \in \{10^{-6}, 1, 5, 15, 50, 100, 500, 1000\}$ revealed a clear \textbf{U-shaped error curve}, refuting the hypothesis that high $\lambda$ merely collapses the engine into a constant-drift pseudo-persistence:
+\begin{itemize}
+    \item In the Gulf, \texttt{six\_paths} MAE drops from $1.2341$ ($\lambda=10^{-6}$) to a distinct minimum at $\lambda = 100$ ($0.8663$ overall, $1.3548$ shock, $2.3798$ Iran) while retaining active scaled prediction magnitudes ($0.5371$ in shocks; $0.9428$ in the Iran window). Pushing $\lambda$ to $1000$ shrinks forecast amplitude toward the intercept ($0.2255$ in shocks) and causes error to rebound to $0.8982$ (worse than persistence) while overall directional accuracy collapses to $44.32\%$.
+    \item Globally, \texttt{six\_paths} MAE falls from $0.9682$ to a minimum of $0.9297$ at $\lambda = 500$ (beating persistence $0.9390$), then rebounds to $0.9334$ at $\lambda = 1000$.
+\end{itemize}
+
+\subsection{Zero-Leakage Nested \texttt{Auto-Ridge} Results}
+Table~\ref{tab:crisis_autoridge} reports the fully out-of-sample results when $\lambda$ is chosen blindly inside the training window at every test month.
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-leakage \texttt{auto-ridge} out-of-sample performance on global and Gulf crisis series (58 test months, 2022--2026). Lower MAE is better; 95\% confidence intervals for directional accuracy (\texttt{dir\_acc}) are computed via month-block bootstrap ($n_{\text{boot}}=2000$). Bold \texttt{dir\_acc} values exclude $0.50$ at the 95\% level.}
+\label{tab:crisis_autoridge}
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Scope & Metric & Persistence & \texttt{origin\_aware} & \texttt{six\_paths} \\
+\midrule
+\multirow{6}{*}{\textbf{World}}
+  & Overall MAE (58m) & \textbf{0.9390} & 0.9495 & 0.9450 \\
+  & Shock MAE (17m)   & \textbf{1.1782} & 1.2238 & 1.2079 \\
+  & Iran MAE (8m)     & 1.2367 & 1.2046 & \textbf{1.1753} \\
+  & \texttt{dir\_acc} Overall & --- & \textbf{0.5844} {\scriptsize [0.5258, 0.6478]} & \textbf{0.5974} {\scriptsize [0.5368, 0.6595]} \\
+  & \texttt{dir\_acc} Shock   & --- & 0.6269 {\scriptsize [0.5000, 0.7647]} & 0.6269 {\scriptsize [0.4776, 0.7728]} \\
+  & \texttt{dir\_acc} Iran    & --- & \textbf{0.7097} {\scriptsize [0.5806, 0.8438]} & 0.7097 {\scriptsize [0.4828, 0.8750]} \\
+\midrule
+\multirow{6}{*}{\textbf{Gulf}}
+  & Overall MAE (58m) & 0.8936 & \textbf{0.8745} & 0.8847 \\
+  & Shock MAE (17m)   & 1.4551 & \textbf{1.3599} & 1.3897 \\
+  & Iran MAE (8m)     & 2.6703 & \textbf{2.4163} & 2.4753 \\
+  & \texttt{dir\_acc} Overall & --- & 0.5435 {\scriptsize [0.4736, 0.6130]} & 0.5478 {\scriptsize [0.4783, 0.6164]} \\
+  & \texttt{dir\_acc} Shock   & --- & \textbf{0.6119} {\scriptsize [0.5373, 0.6971]} & \textbf{0.6269} {\scriptsize [0.5522, 0.7164]} \\
+  & \texttt{dir\_acc} Iran    & --- & \textbf{0.6452} {\scriptsize [0.5484, 0.7586]} & \textbf{0.6774} {\scriptsize [0.5625, 0.8066]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three findings stand out from Table~\ref{tab:crisis_autoridge}:
+\begin{enumerate}
+    \item \textbf{Statistically significant directional signal:} Under month-block bootstrapping, \texttt{six\_paths} rejects random guessing ($0.50$) at the 95\% confidence level in global \texttt{overall} ($59.74\%$, CI $[0.5368, 0.6595]$), Gulf \texttt{shock} ($62.69\%$, CI $[0.5522, 0.7164]$), and Gulf \texttt{iran} ($67.74\%$, CI $[0.5625, 0.8066]$), outperforming \texttt{origin\_aware} directionally across both scopes.
+    \item \textbf{Consistent Gulf point gains and April 2026 Hormuz rebound:} Blind rolling selection settled on median $\lambda = 50.0$ in the Gulf (and selected $\lambda = 50.0$ in both March and April 2026), cutting \texttt{six\_paths} MAE by $28.3\%$ overall ($1.2341 \to 0.8847$) and $44.1\%$ in shocks ($2.4844 \to 1.3897$) relative to unregularized estimation. Following the unprecedented March 2026 Strait of Hormuz closure ($+293.91$ transformed disruption, which no lagged monthly model can predict before onset), transit partially rebounded in April 2026 ($-66.24$). While unregularized \texttt{six\_paths} exploded in the wrong direction ($+165.08$), \texttt{auto-ridge} predicted \textbf{$-64.95$} (absolute error $1.29$, a $98.1\%$ reduction relative to persistence's error of $66.24$, and tighter than \texttt{origin\_aware}'s $-70.05$).
+    \item \textbf{Honest statistical qualification on MAE:} Paired month-block bootstrap 95\% CIs for $\Delta\text{MAE} = \text{MAE}_{\text{model}} - \text{MAE}_{\text{persistence}}$ still cross zero slightly (e.g., $[-0.0990, +0.0366]$ for Gulf \texttt{origin\_aware} overall; $[-0.3506, +0.1544]$ for Gulf \texttt{six\_paths} shock) owing to the modest 58-month sample. Thus, on real crisis series, directional predictability is formally significant at 95\%, while MAE reductions represent consistent point improvements.
+\end{enumerate}
+
+\section{Isolated Nonlinear Physics Stress Tests}
+
+To isolate dynamical approximation power from economic measurement noise, we benchmarked DZLE independently (via \texttt{SystemAdapter}, pure Python standard library, exact CLI parity verified by \texttt{assert ==}) on three canonical nonlinear systems integrated with fourth-order Runge--Kutta (\texttt{RK4}), using $840$ training steps and $360$ fixed out-of-sample test steps:
+\begin{enumerate}
+    \item \textbf{1D Viscous Burgers' Equation ($n=4$):} $\partial_t u + u \partial_x u = \nu \partial_{xx} u + d_k$ ($\nu = 0.05$, periodic grid $N_x = 64$, steep shock fronts up to $\max|\partial_x u| = 8.41$) tracked at four spatial probes around the physical origin $b=(0,0,0,0)$.
+    \item \textbf{Lorenz-63 Chaotic System ($n=3$):} $\dot{x} = \sigma(y-x)$, $\dot{y} = x(\rho - z) - y + d_k$, $\dot{z} = xy - \beta z$ ($\sigma=10, \rho=28, \beta=8/3$, verified butterfly-effect divergence from $10^{-5}$ to $20.52$ by $t=20$ with 29 lobe switches).
+    \item \textbf{Forced Van der Pol Oscillator ($n=2$):} $\ddot{x} - \mu(1-x^2)\dot{x} + x = A\sin(\omega t) + d_k$ ($\mu=4.0$, $16$ stiff relaxation bursts), anchored at the damping-reversal threshold $b=(1.0, 0.0)$.
+\end{enumerate}
+
+Table~\ref{tab:physics} summarizes the out-of-sample one-step accuracy across all three physical systems.
+
+\begin{table}[htbp]
+\centering
+\caption{Isolated one-step out-of-sample benchmarks on nonlinear differential systems (840 train / 360 test steps). Scaled MAE is shown, with NRMSE in parentheses for the default DZLE engine.}
+\label{tab:physics}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+System ($n$) & Persistence & Linear VAR(1) & \texttt{origin\_aware} & \texttt{six\_paths} & \texttt{-{}-nonlinear} & Dir.\ Acc.\ (Default) \\
+\midrule
+Burgers 1D ($4$) & 0.0589 {\scriptsize (0.0885)} & 0.0456 {\scriptsize (0.0770)} & 0.0408 {\scriptsize (0.0667)} & 0.0280 {\scriptsize (0.0447)} & \textbf{0.0152} & 89.03\% \\
+Lorenz-63 ($3$)  & 0.2894 {\scriptsize (0.3630)} & 0.2313 {\scriptsize (0.2746)} & 0.1416 {\scriptsize (0.1643)} & 0.1416 {\scriptsize (0.1644)} & \textbf{0.0144} & 81.76\% \\
+Van der Pol ($2$)& 0.1229 {\scriptsize (0.2591)} & 0.1150 {\scriptsize (0.1993)} & 0.1135 {\scriptsize (0.1973)} & 0.1132 {\scriptsize (0.1971)} & \textbf{0.1053} & 92.36\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Key Structural Findings}
+\begin{itemize}
+    \item \textbf{Why the zero-origin hinge works on Lorenz:} Because the Lorenz attractor is symmetric under $(x,y,z) \mapsto (-x,-y,z)$, the product $xy$ is positive on both lobes while linear correlations $\mathbb{E}[xz] = \mathbb{E}[yz] = 0$ vanish. Linear VAR(1) therefore fails on $z$ ($\text{MAE}(z) = 0.3723$, $R^2(z) = 0.7988$). DZLE's hinge $a x + h \max(0, x)$ automatically synthesizes a V-shaped approximation to $|x| + |y|$, reducing $z$-axis MAE by \textbf{78.1\%} ($0.3723 \to 0.0817$, $R^2(z) = 0.9904$).
+    \item \textbf{Origin ablation proof:} Shifting the Burgers origin from the physical advection-reversal point $(0,0,0,0)$ to an arbitrary offset $(1.5, 1.5, 1.5, 1.5)$ completely erased \texttt{origin\_aware}'s advantage over VAR(1) ($0.04084 \to 0.04560$) and increased \texttt{six\_paths} MAE by \textbf{$+19.4\%$} ($0.02849 \to 0.03402$). This proves that the gain originates from placing the hinge at the true regime boundary rather than merely adding parameters.
+    \item \textbf{Exact boundary between default DZLE and \texttt{-{}-nonlinear}:} Default DZLE reaches a multi-step chaotic rollout horizon of $0.18\,T_\Lambda$ (4 steps) on Lorenz---far shorter than specialized 300--5000 node Echo State Networks or symbolic SINDy models ($4$--$8\,T_\Lambda$)~\cite{brunton2016discovering}---because additive hinges omit the bilinear $-xz$ term. Enabling \texttt{-{}-nonlinear} supplies $xz$ and $z_i^2$, slashing one-step error by \textbf{89.8\%} on Lorenz ($0.1416 \to 0.0144$), \textbf{46.5\%} on Burgers ($0.0285 \to 0.0152$), and \textbf{7.0\%} on Van der Pol ($0.1132 \to 0.1053$).
+    \item \textbf{Why \texttt{-{}-nonlinear} fails on real crises:} Evaluating \texttt{-{}-nonlinear} at $\lambda = 50$ on the monthly crisis backtest increased world MAE slightly ($0.9391 \to 0.9519$) and caused Gulf MAE to explode by \textbf{$+345.5\%$} ($0.8747 \to 3.8971$). Two mechanisms drive this failure: expanding from $11$ to $29$ parameters per path on 35 initial months, and squaring the March 2026 Hormuz shock ($30.26\sigma \implies z^2 \approx 915.4$). Keeping the piecewise-linear engine as the default protects real-world stability because $\max(0, z)$ grows only linearly under extreme shocks.
+\end{itemize}
+
+\section{Certified Binary Decision Layer: Continuous ($\mathrm{P}$) vs.\ Discrete ($\mathrm{NP}$-Hard)}
+
+Once DZLE estimates a deficit vector $(T_1, \dots, T_m)$ for the next period, an operational layer must allocate indivisible intervention packages subject to a shared capacity constraint $C$. Consider a benchmark two-reserve instance with package sizes $w_1 = (2, 3)$ and $w_2 = (3, 4)$, capacity $C = 6$, target deficit $(3, 4)$, unit procurement cost, and penalty weight $\lambda_{\text{pen}} = 1$. Let $p = w_1^\top x_1$ and $q = w_2^\top x_2$ denote the allocated quantities with $p + q \le 6$, minimizing
+\begin{equation}
+    L(p, q) = p + q + (3 - p)^2 + (4 - q)^2.
+    \label{eq:alloc_loss}
+\end{equation}
+
+\begin{proposition}[Exact Integrality Gap via Completing the Square]
+Under the continuous relaxation $x_1, x_2 \in [0, 1]^2$, the global minimum of~\eqref{eq:alloc_loss} is $L^*_{\text{cont}} = 6.5$. Under the binary restriction $x_1, x_2 \in \{0, 1\}^2$, the global minimum is $L^*_{\text{bin}} = 7.0$, yielding an exact integrality gap of $0.5$ ($+7.69\%$).
+\end{proposition}
+
+\begin{proof}
+Expanding and completing the square in~\eqref{eq:alloc_loss} yields the exact algebraic identity
+\begin{equation}
+    L(p, q) = p + q + 9 - 6p + p^2 + 16 - 8q + q^2
+            = \frac{13}{2} + \left(p - \frac{5}{2}\right)^2 + \left(q - \frac{7}{2}\right)^2.
+\end{equation}
+Since both squared terms are nonnegative, $L(p, q) \ge 6.5$, with equality if and only if $(p, q) = (2.5, 3.5)$. In the continuous relaxation, $(p, q) = (2.5, 3.5)$ is feasible (e.g., $x_1 = [0.5, 0.5]$, $x_2 = [0.5, 0.5]$, or $x_1 = [0, 5/6]$, $x_2 = [0, 7/8]$) and satisfies $p + q = 6 \le 6$; hence $L^*_{\text{cont}} = 6.5$.
+
+In the binary problem, $p, q \in \mathbb{Z}$, so $|p - 2.5| \ge 0.5$ and $|q - 3.5| \ge 0.5$. Therefore,
+\begin{equation}
+    L(p, q) \ge 6.5 + 0.5^2 + 0.5^2 = 7.0.
+\end{equation}
+Exhaustive enumeration over all $2^4 = 16$ binary combinations identifies $9$ feasible allocations satisfying $p + q \le 6$, of which $3$ attain the lower bound $7.0$: $(p, q) \in \{(2, 4), (3, 3), (2, 3)\}$. Hence $L^*_{\text{bin}} = 7.0$, and the relative integrality gap is $(7.0 - 6.5)/6.5 = 1/13 \approx 7.69\%$.
+\end{proof}
+
+In our implementation (\texttt{allocation\_certificate.py} using CVXPY 1.9.4, OSQP, and HiGHS 1.16.0), the continuous convex QP solves in $43.1\text{ ms}$ to $6.5$, while an exact supporting-tangent MILP linearization over integer grid points solves in $31.9\text{ ms}$ (1 branch-and-bound node) to $7.0$, matching both the algebraic proof and exhaustive enumeration identically.
+
+\begin{proposition}[$\mathrm{NP}$-Hardness of the General Binary Allocation Formulation]
+The general family of DZLE binary quadratic allocation problems is $\mathrm{NP}$-hard.
+\end{proposition}
+
+\begin{proof}
+Let $(a_1, \dots, a_N; T)$ be an arbitrary instance of the classical $\mathrm{NP}$-complete \textsc{Subset Sum} decision problem with positive integers $a_i$ and target $T$. Construct a single-path instance of the binary allocation problem with package weights $w = (a_1, \dots, a_N)$, zero linear procurement cost, penalty weight $\lambda_{\text{pen}} = 1$, target deficit $T$, and non-binding capacity $C = \sum_{i=1}^N a_i$. This reduction requires polynomial time in the bit-length of the input and yields the objective
+\begin{equation}
+    \min_{x \in \{0,1\}^N} \left(T - \sum_{i=1}^{N} a_i x_i\right)^2.
+\end{equation}
+The optimal objective value is $0$ if and only if there exists a subset $S \subseteq \{1, \dots, N\}$ such that $\sum_{i \in S} a_i = T$. Thus the general binary formulation is $\mathrm{NP}$-hard, whereas its continuous relaxation ($\lambda_{\text{pen}} \ge 0$ with linear constraints) is a convex quadratic program solvable in polynomial time. (Note that supporting-tangent enumeration over all integers is exact only on small-integer instances; large-scale deployments should use an $\ell_1$ absolute-deviation penalty or a native MIQP solver. As expected, the classical $\mathrm{P}$ versus $\mathrm{NP}$ problem remains open.)
+\end{proof}
+
+\section{Conclusion and Future Work}
+This work demonstrates that anchoring a compact piecewise-linear state-space model at an active domain origin---paired with mandatory hazard/intervention poles and intercept-preserving Ridge regularization---yields a verifiable, stable, and interpretable modeling engine. On noisy 1997--2026 economic crises, DZLE delivers statistically significant directional forecasts and captures sharp post-shock rebounds without look-ahead leakage; on nonlinear physical benchmarks, it confirms the mathematical value of the zero-origin hinge while clearly delineating where quadratic interactions (\texttt{-{}-nonlinear}) help and where they destabilize short-sample forecasts. Coupled with a certified binary allocation layer, DZLE bridges continuous shock tracking and discrete operational decision making within a lightweight, fully reproducible Python framework.
+
+\begin{thebibliography}{10}
+
+\bibitem{koppe2019identifying}
+G.~Koppe, H.~Toutounji, P.~Kirsch, S.~Lis, and D.~Durstewitz,
+``Identifying nonlinear dynamical systems via generative recurrent neural networks with applications to fMRI,''
+\textit{PLOS Computational Biology}, vol.~15, no.~8, e1007263, 2019.
+
+\bibitem{mork1989oil}
+K.~A.~Mork,
+``Oil and the macroeconomy when prices go up and down: An extension of Hamilton's results,''
+\textit{Journal of Political Economy}, vol.~97, no.~3, pp.~740--744, 1989.
+
+\bibitem{tsay1998testing}
+R.~S.~Tsay,
+``Testing and modeling multivariate threshold models,''
+\textit{Journal of the American Statistical Association}, vol.~93, no.~443, pp.~1188--1202, 1998.
+
+\bibitem{balke2000credit}
+N.~S.~Balke,
+``Credit and economic activity: Credit regimes and nonlinear propagation of shocks,''
+\textit{Review of Economics and Statistics}, vol.~82, no.~2, pp.~344--349, 2000.
+
+\bibitem{kilian2011oil}
+L.~Kilian and R.~J.~Vigfusson,
+``Are the responses of the U.S.\ economy asymmetric in energy price increases and decreases?''
+\textit{Quantitative Economics}, vol.~2, no.~3, pp.~419--453, 2011.
+
+\bibitem{bemporad1999control}
+A.~Bemporad and M.~Morari,
+``Control of systems integrating logic, dynamics, and constraints,''
+\textit{Automatica}, vol.~35, no.~3, pp.~407--427, 1999.
+
+\bibitem{doan1984forecasting}
+T.~Doan, R.~Litterman, and C.~Sims,
+``Forecasting and conditional projection using realistic prior distributions,''
+\textit{Econometric Reviews}, vol.~3, no.~1, pp.~1--100, 1984.
+
+\bibitem{litterman1986forecasting}
+R.~B.~Litterman,
+``Forecasting with Bayesian vector autoregressions---Five years of experience,''
+\textit{Journal of Business \& Economic Statistics}, vol.~4, no.~1, pp.~25--38, 1986.
+
+\bibitem{baumeister2012real}
+C.~Baumeister and L.~Kilian,
+``Real-time forecasts of the real price of oil,''
+\textit{Journal of Business \& Economic Statistics}, vol.~30, no.~2, pp.~326--336, 2012.
+
+\bibitem{brunton2016discovering}
+S.~L.~Brunton, J.~L.~Proctor, and J.~N.~Kutz,
+``Discovering governing equations from data by sparse identification of nonlinear dynamical systems,''
+\textit{Proceedings of the National Academy of Sciences (PNAS)}, vol.~113, no.~15, pp.~3932--3937, 2016.
+
+\end{thebibliography}
+
+\end{document}

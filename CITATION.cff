@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you reference or verify this work in academic research, please cite it using the metadata below."
+title: "Origin-Centered Piecewise-Linear Dynamics with Exogenous Hazard and Intervention Poles: Empirical and Theoretical Evaluation of the Duhbob Zero Liberation Engine (DZLE)"
+authors:
+  - family-names: "Aldawsari"
+    given-names: "Duhbub Durayhim"
+    affiliation: "Independent Researcher, Riyadh, Saudi Arabia"
+    email: "duhbob@outlook.sa"
+version: "1.0.0"
+doi: "10.5281/zenodo.24755916"
+date-released: 2026-12-02
+url: "https://github.com/duhbobaldo-oss/duhbob-zero-liberation-engine"
+license: "Proprietary"
+keywords:
+  - "Piecewise-linear dynamical systems"
+  - "Ridge regularization"
+  - "Asymmetric state-space modeling"
+  - "Crisis forecasting"
+  - "Shockwave surrogates"
+  - "Binary resource allocation"
+  - "Integrality gap"
+  - "Duhbob Zero Liberation Engine"
+  - "DZLE"

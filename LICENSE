@@ -1,0 +1,83 @@
+INTELLECTUAL PROPERTY & SOURCE-AVAILABLE ACADEMIC VERIFICATION LICENSE
+رخصة حماية الملكية الفكرية والإتاحة للاطلاع والتحقق العلمي فقط
+
+Copyright (c) 2026 Duhbub Durayhim S. Aldawsari (دحبوب دريهم س. الدوسري)
+Independent Researcher, Riyadh, Saudi Arabia
+Contact: duhbob@outlook.sa | duhbobaldo@gmail.com
+Official Archival DOI: https://doi.org/10.5281/zenodo.24755916
+
+ALL INTELLECTUAL PROPERTY RIGHTS RESERVED.
+جميع حقوق الملكية الفكرية محفوظة للمؤلف.
+
+================================================================================
+1. ENGLISH TERMS (SOURCE-AVAILABLE FOR INSPECTION & VERIFICATION ONLY)
+================================================================================
+
+This repository—including the theoretical framework ("The Zero Sequence and
+Return to the Origin"), mathematical formulations, software source code
+("Duhbob Zero Liberation Engine — DZLE"), benchmark suites, manuscripts, and
+visual diagrams—is the exclusive intellectual property of Duhbub Durayhim S.
+Aldawsari.
+
+This repository is made publicly visible ("Source-Available") strictly for
+transparency, peer review, and scientific reproducibility:
+
+1. PERMITTED ACADEMIC INSPECTION & VERIFICATION:
+   Researchers, peer reviewers, academic endorsers, and readers are granted a
+   limited, non-exclusive, non-transferable, revocable permission solely to:
+   (a) View and read the source code, mathematical proofs, and manuscripts; and
+   (b) Download and execute the Python scripts locally for the sole purpose of
+       independently verifying the mathematical theorems, numerical benchmarks,
+       and empirical results reported in the author's published paper, provided
+       that any academic reference or discussion explicitly cites the author and
+       official DOI (10.5281/zenodo.24755916).
+
+2. STRICTLY PROHIBITED WITHOUT PRIOR WRITTEN AUTHORIZATION:
+   No open-source license (such as MIT, Apache, BSD, or GPL) is granted over
+   this repository. Without prior express written permission from the author,
+   you may NOT:
+   (a) Use the code, algorithms, architecture, or diagrams in any commercial
+       product, commercial service, proprietary system, or paid consulting;
+   (b) Redistribute, re-host, sublicense, sell, or publish modified or
+       derivative versions of the software or visual assets;
+   (c) Remove, obscure, or alter any copyright, authorship, or intellectual
+       property notices; or
+   (d) Claim authorship, patent rights, or ownership over the Zero Sequence
+       framework or the Duhbob Zero Liberation Engine (DZLE).
+
+3. NO WARRANTY:
+   THE SOFTWARE AND RESEARCH MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY
+   OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+For licensing inquiries or written permissions, contact:
+duhbob@outlook.sa | duhbobaldo@gmail.com
+
+================================================================================
+2. الشروط بالعربية (متاح للعرض والتحقق الأكاديمي فقط — حقوق ملكية خاصة)
+================================================================================
+
+إن كامل محتويات هذا المستودع — بما يشمل الإطار النظري («متتالية الصفر والرجوع
+إلى الأصل»)، الصياغات والمعادلات الرياضية، الكود البرمجي («محرك تحرير الصفر
+لـ Duhbob — DZLE»)، حزم الاختبارات، الأوراق البحثية، والرسوم التوضيحية — هي
+ملكية فكرية خالصة وحصرية للمؤلف: دحبوب دريهم س. الدوسري.
+
+هذا المستودع مفتوح للعرض العام ("Source-Available") لغرض وحيد هو الشفافية
+العلمية، التحكيم الأكاديمي، وإثبات قابلية إعادة الإنتاج:
+
+1. الاستخدام المسموح به (الاطلاع والتحقق العلمي فقط):
+   يُسمح للباحثين والمحكّمين والمهتمين بالاطلاع على الكود والورقة البحثية،
+   وتشغيل برامج الإثبات محليًا لغرض التحقق المستقل من البراهين الرياضية
+   والنتائج التجريبية فقط، شريطة الإشارة الصريحة لاسم المؤلف والمعرّف الرقمي
+   الرسمي (DOI: 10.5281/zenodo.24755916) عند أي اقتباس أو استشهاد علمي.
+
+2. الاستخدامات المحظورة دون إذن خطي مسبق من المؤلف:
+   هذا المستودع ليس مرخصًا برخصة مفتوحة المصدر للتعديل أو التجارة. يُحظر تمامًا
+   دون موافقة خطية صريحة ومسبقة من المؤلف:
+   (أ)  استخدام المحرك أو خوارزمياته أو رسومه في أي منتج تجاري أو خدمة ربحية؛
+   (ب) إعادة نشر الكود أو توزيعه أو ترخيصه من الباطن أو اشتقاق نسخ معدّلة منه؛
+   (ج) إزالة أو تعديل إشعارات حقوق المؤلف والملكية الفكرية؛
+   (د) نسبة النظرية أو المعمارية أو الرسوم لغير مؤلفها.
+
+للتواصل وطلب التصاريح الخطية:
+duhbob@outlook.sa | duhbobaldo@gmail.com
