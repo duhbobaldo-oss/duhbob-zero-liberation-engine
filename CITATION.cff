@@ -10,7 +10,7 @@ version: "1.0.0"
 doi: "10.5281/zenodo.24755916"
 date-released: 2026-12-02
 url: "https://github.com/duhbobaldo-oss/duhbob-zero-liberation-engine"
-license: "Proprietary"
+license-url: "https://github.com/duhbobaldo-oss/duhbob-zero-liberation-engine/blob/main/LICENSE"
 keywords:
   - "Piecewise-linear dynamical systems"
   - "Ridge regularization"

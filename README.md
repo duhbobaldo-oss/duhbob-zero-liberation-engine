@@ -2,7 +2,7 @@
 ### محرك تحرير الصفر لـ Duhbob — متتالية الصفر والرجوع إلى الأصل
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24755916.svg)](https://doi.org/10.5281/zenodo.24755916)
-![Status](https://img.shields.io/badge/Status-Source--Available%20%7C%20All%20Rights%20Reserved-8B0000)
+![Licensing](https://img.shields.io/badge/Licensing-Research%20v1%20%2B%20Source--Available-8B0000)
 ![Python](https://img.shields.io/badge/Python-3.10%2B%20Standard%20Library-3776AB)
 
 **Origin-Centered Piecewise-Linear Dynamics with Exogenous Hazard & Intervention Poles — plus a Certified Binary Allocation Layer.**
@@ -11,7 +11,7 @@
 - **Contact / التواصل:** `duhbob@outlook.sa` | `duhbobaldo@gmail.com`
 - **Official Published Paper & Archive (Zenodo DOI):** [10.5281/zenodo.24755916](https://doi.org/10.5281/zenodo.24755916)
 - **Manuscripts in Repo:** [English Paper (PDF)](paper/dzle_research_paper_arxiv_edition.pdf) · [LaTeX Source](paper/dzle_research_paper_arxiv_edition.tex) · [النسخة العربية الكاملة](paper/dzle_research_paper_ar.md)
-- **Intellectual Property / الملكية الفكرية:** **Copyright © 2026 Duhbub Durayhim S. Aldawsari. All Intellectual Property Rights Reserved.** *(Publicly visible strictly for academic inspection, peer review, and scientific verification — see [LICENSE](LICENSE)).*
+- **Licensing / الترخيص:** [License scope](LICENSE-SCOPE.md) · [Academic verification terms](LICENSE) · [Research v1 archive (CC BY 4.0)](https://doi.org/10.5281/zenodo.24755916)
 
 ---
 
@@ -116,9 +116,15 @@ python allocation_certificate.py
 
 ## 4. Intellectual Property Notice / إشعار حقوق الملكية الفكرية
 
-> **Copyright © 2026 Duhbub Durayhim S. Aldawsari (`دحبوب دريهم س. الدوسري`). All Intellectual Property Rights Reserved (`جميع حقوق الملكية الفكرية محفوظة`).**
->
-> This repository is **Source-Available** solely for academic inspection, peer review, and local execution to verify the published proofs and benchmarks. Commercial use, redistribution, sublicensing, or derivative works are strictly prohibited without prior written authorization from the author (`duhbob@outlook.sa` | `duhbobaldo@gmail.com`). Full terms in [LICENSE](LICENSE).
+**Copyright © 2026 Duhbub Durayhim S. Aldawsari. All Rights Reserved, subject to prior grants and third-party terms.**
+
+- **DZLE Research v1** is the historical [Zenodo deposit](https://doi.org/10.5281/zenodo.24755916). Material licensed there under CC BY 4.0 retains that license, including the corresponding content in this repository.
+- **Source-Available — All Rights Reserved** identifies the eligible material covered by the [custom academic verification terms](LICENSE). These terms permit academic inspection, local verification and scholarly citation. Prior written permission is required for commercial use, redistribution and publishing derivatives of covered material, subject to existing grants and applicable exceptions.
+- **DZLE Professional** is reserved for future commercial developments under separate terms. **DZLE Private Core** is kept in a separate private environment.
+
+See [LICENSE-SCOPE.md](LICENSE-SCOPE.md) for the file and edition boundaries and upstream software and data terms.
+
+النسخة البحثية التاريخية تبقى خاضعةً لـ CC BY 4.0 في حدود المواد التي شملها المنح. تنطبق الشروط الأكاديمية المخصصة على المواد المحددة في بيان نطاق الترخيص.
 
 ---
 

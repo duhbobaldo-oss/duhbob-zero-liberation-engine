@@ -1,83 +1,63 @@
-INTELLECTUAL PROPERTY & SOURCE-AVAILABLE ACADEMIC VERIFICATION LICENSE
-رخصة حماية الملكية الفكرية والإتاحة للاطلاع والتحقق العلمي فقط
+DZLE SOURCE-AVAILABLE ACADEMIC VERIFICATION TERMS
+Source-Available — All Rights Reserved
 
-Copyright (c) 2026 Duhbub Durayhim S. Aldawsari (دحبوب دريهم س. الدوسري)
-Independent Researcher, Riyadh, Saudi Arabia
-Contact: duhbob@outlook.sa | duhbobaldo@gmail.com
-Official Archival DOI: https://doi.org/10.5281/zenodo.24755916
+Copyright © 2026 Duhbub Durayhim S. Aldawsari. All Rights Reserved.
+Contact for written permissions: duhbobaldo@gmail.com
 
-ALL INTELLECTUAL PROPERTY RIGHTS RESERVED.
-جميع حقوق الملكية الفكرية محفوظة للمؤلف.
+1. Scope and prior grants
+These terms apply to the copyrightable DZLE materials identified as
+"Custom terms" in LICENSE-SCOPE.md, solely to the extent that the author
+holds the rights necessary to grant permission. The DZLE Research v1
+materials licensed under CC BY 4.0, including the corresponding content
+present in this repository, retain the permissions granted under that
+license. These terms do not withdraw, supersede or restrict a valid prior
+license, third-party rights or licenses, applicable legal exceptions or
+limitations, or rights granted under the GitHub Terms of Service for
+public repository content. See LICENSE-SCOPE.md for the archival scope.
 
-================================================================================
-1. ENGLISH TERMS (SOURCE-AVAILABLE FOR INSPECTION & VERIFICATION ONLY)
-================================================================================
+2. Academic permission
+The author grants a non-exclusive, royalty-free permission to read the
+covered materials, make a local copy and run the covered software locally
+for noncommercial academic inspection, peer review, and independent
+verification of the published proofs and results. Scholarly citation is
+permitted. Credit the author and identify the version and DOI when citing
+the archived work. Preserve existing copyright and attribution notices in
+local copies.
 
-This repository—including the theoretical framework ("The Zero Sequence and
-Return to the Origin"), mathematical formulations, software source code
-("Duhbob Zero Liberation Engine — DZLE"), benchmark suites, manuscripts, and
-visual diagrams—is the exclusive intellectual property of Duhbub Durayhim S.
-Aldawsari.
+3. Uses requiring written permission
+Within the scope of the rights held by the author and subject to section 1,
+commercial use, redistribution, rehosting, sublicensing and publication of
+modified or derivative works require prior written permission. All other
+rights in the covered material are reserved. These are source-available
+terms for academic verification. They confer no open-source license and
+no patent or trademark license.
 
-This repository is made publicly visible ("Source-Available") strictly for
-transparency, peer review, and scientific reproducibility:
+4. Warranty
+The covered materials are provided as is, without warranties to the
+extent permitted by applicable law.
 
-1. PERMITTED ACADEMIC INSPECTION & VERIFICATION:
-   Researchers, peer reviewers, academic endorsers, and readers are granted a
-   limited, non-exclusive, non-transferable, revocable permission solely to:
-   (a) View and read the source code, mathematical proofs, and manuscripts; and
-   (b) Download and execute the Python scripts locally for the sole purpose of
-       independently verifying the mathematical theorems, numerical benchmarks,
-       and empirical results reported in the author's published paper, provided
-       that any academic reference or discussion explicitly cites the author and
-       official DOI (10.5281/zenodo.24755916).
+الشروط العربية — إتاحة المصدر للتحقق الأكاديمي مع حفظ الحقوق
 
-2. STRICTLY PROHIBITED WITHOUT PRIOR WRITTEN AUTHORIZATION:
-   No open-source license (such as MIT, Apache, BSD, or GPL) is granted over
-   this repository. Without prior express written permission from the author,
-   you may NOT:
-   (a) Use the code, algorithms, architecture, or diagrams in any commercial
-       product, commercial service, proprietary system, or paid consulting;
-   (b) Redistribute, re-host, sublicense, sell, or publish modified or
-       derivative versions of the software or visual assets;
-   (c) Remove, obscure, or alter any copyright, authorship, or intellectual
-       property notices; or
-   (d) Claim authorship, patent rights, or ownership over the Zero Sequence
-       framework or the Duhbob Zero Liberation Engine (DZLE).
+حقوق المؤلف © 2026 Duhbub Durayhim S. Aldawsari. جميع الحقوق محفوظة.
+التواصل للتصاريح الكتابية: duhbobaldo@gmail.com
 
-3. NO WARRANTY:
-   THE SOFTWARE AND RESEARCH MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY
-   OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF
-   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+1. تسري هذه الشروط على المواد المحددة في LICENSE-SCOPE.md بوصفها خاضعة
+للشروط المخصصة، وفي حدود الحقوق التي يملك المؤلف ترخيصها. تظل الأذونات
+الممنوحة سابقًا بموجب CC BY 4.0 أو أي ترخيص نافذ سارية، بما فيها على
+المحتوى المقابل من النسخة البحثية الموجود في المستودع. تسري كذلك حقوق
+الأطراف الثالثة وتراخيصها والاستثناءات والقيود القانونية وأذونات GitHub
+المقررة للمستودعات العامة.
 
-For licensing inquiries or written permissions, contact:
-duhbob@outlook.sa | duhbobaldo@gmail.com
+2. يُسمح بالاطلاع وعمل نسخة محلية وتشغيلها للتحقق الأكاديمي المستقل
+غير التجاري من البراهين والنتائج المنشورة وللتحكيم العلمي. يُسمح
+بالاستشهاد العلمي مع نسب العمل إلى المؤلف وذكر الإصدار ومعرّف DOI عند
+الاستشهاد بالنسخة المؤرشفة. تبقى إشعارات الحقوق والنسب في النسخ المحلية.
 
-================================================================================
-2. الشروط بالعربية (متاح للعرض والتحقق الأكاديمي فقط — حقوق ملكية خاصة)
-================================================================================
+3. مع مراعاة البند الأول، يتطلب الاستخدام التجاري وإعادة التوزيع
+وإعادة الاستضافة والترخيص من الباطن ونشر الأعمال المعدلة أو المشتقة
+إذنًا كتابيًا مسبقًا، في حدود حقوق المؤلف. يُحتفظ ببقية الحقوق في
+المواد المشمولة. ولا تمنح هذه الشروط رخصة مفتوحة المصدر أو رخصة
+لبراءة اختراع أو علامة تجارية.
 
-إن كامل محتويات هذا المستودع — بما يشمل الإطار النظري («متتالية الصفر والرجوع
-إلى الأصل»)، الصياغات والمعادلات الرياضية، الكود البرمجي («محرك تحرير الصفر
-لـ Duhbob — DZLE»)، حزم الاختبارات، الأوراق البحثية، والرسوم التوضيحية — هي
-ملكية فكرية خالصة وحصرية للمؤلف: دحبوب دريهم س. الدوسري.
-
-هذا المستودع مفتوح للعرض العام ("Source-Available") لغرض وحيد هو الشفافية
-العلمية، التحكيم الأكاديمي، وإثبات قابلية إعادة الإنتاج:
-
-1. الاستخدام المسموح به (الاطلاع والتحقق العلمي فقط):
-   يُسمح للباحثين والمحكّمين والمهتمين بالاطلاع على الكود والورقة البحثية،
-   وتشغيل برامج الإثبات محليًا لغرض التحقق المستقل من البراهين الرياضية
-   والنتائج التجريبية فقط، شريطة الإشارة الصريحة لاسم المؤلف والمعرّف الرقمي
-   الرسمي (DOI: 10.5281/zenodo.24755916) عند أي اقتباس أو استشهاد علمي.
-
-2. الاستخدامات المحظورة دون إذن خطي مسبق من المؤلف:
-   هذا المستودع ليس مرخصًا برخصة مفتوحة المصدر للتعديل أو التجارة. يُحظر تمامًا
-   دون موافقة خطية صريحة ومسبقة من المؤلف:
-   (أ)  استخدام المحرك أو خوارزمياته أو رسومه في أي منتج تجاري أو خدمة ربحية؛
-   (ب) إعادة نشر الكود أو توزيعه أو ترخيصه من الباطن أو اشتقاق نسخ معدّلة منه؛
-   (ج) إزالة أو تعديل إشعارات حقوق المؤلف والملكية الفكرية؛
-   (د) نسبة النظرية أو المعمارية أو الرسوم لغير مؤلفها.
-
-للتواصل وطلب التصاريح الخطية:
-duhbob@outlook.sa | duhbobaldo@gmail.com
+4. تُقدّم المواد المشمولة بحالتها الراهنة دون ضمان في حدود النظام
+المطبق.
